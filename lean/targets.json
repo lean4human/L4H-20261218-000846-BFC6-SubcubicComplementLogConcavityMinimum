@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-000846-BFC6-SubcubicComplementLogConcavityMinimum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "33864af780ed358da382d3889bf26965c65052da82749698cf61aee5ace826a7",
+      "source": {
+        "revision": "3ae4477aea5fd685fc5e6cfa77ec24251cc60327",
+        "path": "README.md",
+        "sha256": "4117e722dcb04007571f6864fad7f61ef26b06cdacbe376fa4c6553d7db9596d",
+        "authors": [
+          "Anirudh Kishore"
+        ],
+        "locator": "arXiv:2612.21558v1, Section 3, printed page 4, paragraph immediately after the proof of Proposition 5.",
+        "prior_credit": "Anirudh Kishore posed the minimum-order question and proved that failures occur at every order from 36 onward in Proposition 5. Trureturing's theorem order35_minimum proves the exact minimum of 35.\nAnirudh Kishore 提出最小阶问题，并在命题 5 中证明从 36 阶起每一阶都有反例。Trureturing 的定理 order35_minimum 证明最小阶恰为 35。"
+      },
+      "reading": {
+        "en": {
+          "statement": "The coefficients of the ordinary zero-forcing polynomial, in descending order of degree, count successful sets of initially white vertices by size. For the graph, write these counts as follows.\n\n$$\nc_0,c_1,\\ldots,c_n,\\qquad n=|V(G)|.\n$$\n\nLog-concavity fails if an interior index satisfies the strict inequality below.\n\n$$\n1\\le j<n,\\qquad c_j^2<c_{j-1}c_{j+1}.\n$$\n\nProve that some graph in this class on 35 vertices has such a failure and that every graph in the class on fewer than 35 vertices satisfies all the log-concavity inequalities.",
+          "title": "Least order of a zero-forcing log-concavity failure with subcubic complement",
+          "value": "The exact threshold identifies how small a graph with subcubic complement can be while still having a non-log-concave zero-forcing polynomial. The formal statement pairs a witness at the threshold with a bound covering every smaller graph in the class."
+        },
+        "zh": {
+          "statement": "普通零迫多项式的系数按次数从高到低排列，依次等于各个大小的成功白点集的个数。将这些计数记为\n\n$$\nc_0,c_1,\\ldots,c_n,\\qquad n=|V(G)|.\n$$\n\n如果某个内部下标满足下列严格不等式，那么该多项式就失去对数凹性。\n\n$$\n1\\le j<n,\\qquad c_j^2<c_{j-1}c_{j+1}.\n$$\n\n证明这类图中至少有一个 35 阶图的零迫多项式失去对数凹性，并且这类图中顶点数少于 35 的每个图都满足所有对数凹性不等式。",
+          "title": "补图最大度至多为三的图中零迫多项式失去对数凹性的最小阶",
+          "value": "求出精确的最小阶，可以确定补图最大度至多为三时，零迫多项式最早在多大的图上失去对数凹性。形式化命题同时要求给出达到该阶数的反例，并排除这类图中所有更小阶的反例。"
+        }
+      }
+    }
+  }
 }
