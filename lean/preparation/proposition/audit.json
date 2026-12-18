@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin 0 is empty and the degree condition is vacuous there. Isolated vertices, edgeless complements, and disconnected complements are allowed. The degree bound includes zero through three, with degree exactly three permitted.",
+      "clause": "graph-class",
+      "conclusion": "The set inside IsLeast ranges over exactly the orders of strict failures of the ordinary zero-forcing polynomial for graphs with subcubic complement.",
+      "definitions": "A SimpleGraph is loopless and has symmetric adjacency. The complement Hᶜ is the graph whose white counts are measured. Labeling any finite n-vertex graph by Fin n preserves adjacency, complement, and forcing.",
+      "dependencies": "The finite neighbor subtype has the same cardinality as the upstream neighborFinset. Decidable adjacency in the upstream declaration is available classically for every H.",
+      "hypotheses": "The finite subtype of neighbors of each vertex of H has cardinality at most three. The graph and its complement can each occur disconnected in the class. There is no regularity or connectivity requirement.",
+      "nonvacuity": "Edgeless H is admissible at every order. The source admits disconnected complements, and the credited order-35 witness has a disconnected complement with maximum degree three.",
+      "quantifiers": "At each candidate order n, the failure predicate ranges over every possible complement H as a simple graph on Fin n. The degree condition holds at every vertex. The lower bound consequently excludes a failure for every qualifying graph below 35.",
+      "scope_and_credit": "The whole class in Kishore's question is represented. Trureturing's final theorem uses an internal component reduction, so its component-size bound is absent from the resulting graph class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty white set succeeds by zero moves, including on the empty graph. On a nonempty graph the all-white set fails because the empty blue set is closed. An initially white isolated vertex can never be forced.",
+      "clause": "successful-white-sets",
+      "conclusion": "A legal forcing sequence stays inside every closed B by induction. Conversely, a terminal reachable blue set is closed, since any missing vertex satisfying the rule would allow one more force. Testing this set proves that the closure criterion implies a successful sequence.",
+      "definitions": "The color rule is encoded by a blue forcer u adjacent to a target v whose other neighbors of u are all blue. For an actual move v is outside B, so it is the unique white neighbor. Closure requires adding v in this case.",
+      "dependencies": "The upstream inductive Black predicate has the same initial and force rules. By induction its extension is contained in every closed B, and its own extension is a closed B. Thus IsZeroForcing on the blue complement agrees with the target.",
+      "hypotheses": "The initial blue set is the complement of W. Every move uses an edge in the graph being forced. Finiteness ensures a sequence of legal moves can be extended to a terminal one.",
+      "nonvacuity": "The full vertex set always satisfies closure, so the universal condition tests a nonempty collection of sets. On a single edge one initially white endpoint succeeds in one move, while choosing both white fails.",
+      "quantifiers": "For each graph and initial white set W, quantify over every set B containing the initially blue vertices and closed under the force rule. Require every vertex to belong to each such B.",
+      "scope_and_credit": "This is the ordinary rule in Section 1 of Kishore's paper and the rule used by Trureturing's count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank zero counts one set at every order. At positive order rank n counts zero, and every rank above n counts zero. For subcubic H, a first force on j white vertices requires at least j minus one neighbors in H, so ranks at least five have zero count.",
+      "clause": "ordinary-coefficients",
+      "conclusion": "The Lean coefficient equals the source's ordinary zero-forcing coefficient at every relevant rank.",
+      "definitions": "Nat.card counts the finite subtype of successful W of cardinality j. The coefficient c_j is attached to degree n minus j, so ranks zero through n give the descending sequence.",
+      "dependencies": "The upstream whiteSets filters the finset of rank-j subsets by IsZeroForcing on the blue complement. Its membership theorem and the closure equivalence give a bijection with the finite subtype counted here.",
+      "hypotheses": "Vertices form a finite type. Each white set is a finset, so each choice of initially white vertices contributes once. The coefficient uses ordinary forcing to turn all vertices blue.",
+      "nonvacuity": "On a single edge, the rank-one count is two and the rank-zero count is one. The upstream witness at order 35 has positive counts at ranks two, three, and four.",
+      "quantifiers": "For each graph and each natural rank j, count all finsets of vertices whose cardinality is j and which are successful.",
+      "scope_and_credit": "The counts are for the ordinary zero-forcing polynomial of Section 1. The auxiliary polynomials in the later union-and-join section are outside the minimum-order question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Orders zero and one have no interior rank. At order two there is exactly one allowed rank. For n at least two, i = 0 tests the first interior rank and i = n minus two tests the last. Equality satisfies log-concavity. If i + 2 exceeds n, its coefficient is zero and strict failure is impossible, which accounts for the unrestricted upstream index.",
+      "clause": "strict-interior-failure",
+      "conclusion": "Substituting j = i + 1 gives precisely the failure inequality in the source. Excluding every such strict inequality gives every weak log-concavity inequality.",
+      "definitions": "The three counts are at ranks i, i + 1, and i + 2. The middle count is squared and compared strictly with the product of its neighbors.",
+      "dependencies": "Natural counts support the same integer comparisons as the paper. Upstream and target differ syntactically on index bounds, and the vanished out-of-range factor gives equivalence.",
+      "hypotheses": "The degree and forcing assumptions enter through the underlying graph. The only index hypothesis is the interior-rank condition.",
+      "nonvacuity": "The order-35 witness uses i = 2, hence j = 3. Its middle square is 36,100 and the neighboring product is 36,270.",
+      "quantifiers": "A strict failure needs one natural i with i + 2 ≤ n. Every interior rank j corresponds to exactly one such i, namely j minus one.",
+      "scope_and_credit": "Kishore's Proposition 5 and the credited order-35 witness both fail at rank three. The frozen statement retains every interior rank as requested.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order 35 belongs to the set and the universal exclusion includes order 34 down to zero. The question leaves membership at larger orders beyond the least-element conclusion.",
+      "clause": "least-order",
+      "conclusion": "A qualifying order-35 counterexample exists and every qualifying graph on fewer vertices is log-concave. These two assertions jointly determine the first order.",
+      "definitions": "An order belongs to the set exactly when a subcubic H on Fin n has a complement whose ordinary coefficients violate log-concavity.",
+      "dependencies": "The pinned theorem order35_minimum combines the order-35 witness with a lower bound for the whole class. The finite catalog and component bound discharge proof obligations internally. Agreement of forcing closure, cardinalities and effective index range carries the theorem's statement to the frozen target.",
+      "hypotheses": "Only the graph class and ordinary failure criterion restrict membership. The stated threshold is 35.",
+      "nonvacuity": "The pinned upstream order35_exists uses a four-cycle with two pendant edges, nine disjoint three-vertex paths, and one disjoint edge as H. Its complement gives the failure at rank three. At every smaller order there are admissible graphs, for example complements of edgeless graphs.",
+      "quantifiers": "IsLeast requires membership at 35 and makes 35 a lower bound for every member of the set of failing orders. Membership supplies a graph and rank. The lower bound excludes all graph and rank choices at every smaller order.",
+      "scope_and_credit": "Kishore posed the full minimum-order question after Proposition 5 and established an upper bound of 36. Trureturing's order35_minimum supplies both parts of the exact answer. The saved English and Chinese texts preserve those respective roles.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6e8f853b99277968305367eaa4f767ad0539846987781de69b4be5f940faa274",
+  "repository": "lean4human/L4H-20261218-000846-BFC6-SubcubicComplementLogConcavityMinimum",
+  "reviewer_operation": "site-review-lMmNQDCeSruo7vPBWN9EPKsr7iips58M8wcUHGO-W7c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paragraph after Proposition 5 contains one open question about the first order of log-concavity failure over the entire subcubic-complement class. Section 1 supplies the graph and forcing definitions and Section 3 supplies the interior inequality. The frozen English statement and saved Chinese statement agree on the graph class, ordinary counts, strict inequality and both parts of the answer. The saved references distinguish Kishore's open question and order-36 upper bound from Trureturing's exact prior solution. The byte-identical frozen README and Target.lean were checked against the specified GitHub revision. The pinned upstream declaration includes the 35 witness and rules out every smaller failure over the same class. Its decidable adjacency is automatic, its neighbor-finset and white-family counts agree with the target's finite subtypes, and any rank above the target's bound cannot yield strict failure.",
+  "source_digest": "4117e722dcb04007571f6864fad7f61ef26b06cdacbe376fa4c6553d7db9596d",
+  "target_id": "proposition"
+}
