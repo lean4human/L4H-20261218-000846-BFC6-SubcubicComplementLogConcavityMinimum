@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "33864af780ed358da382d3889bf26965c65052da82749698cf61aee5ace826a7",
-      "source": {
-        "revision": "3ae4477aea5fd685fc5e6cfa77ec24251cc60327",
-        "path": "README.md",
-        "sha256": "4117e722dcb04007571f6864fad7f61ef26b06cdacbe376fa4c6553d7db9596d",
-        "authors": [
-          "Anirudh Kishore"
-        ],
-        "locator": "arXiv:2612.21558v1, Section 3, printed page 4, paragraph immediately after the proof of Proposition 5.",
-        "prior_credit": "Anirudh Kishore posed the minimum-order question and proved that failures occur at every order from 36 onward in Proposition 5. Trureturing's theorem order35_minimum proves the exact minimum of 35.\nAnirudh Kishore 提出最小阶问题，并在命题 5 中证明从 36 阶起每一阶都有反例。Trureturing 的定理 order35_minimum 证明最小阶恰为 35。"
-      },
       "reading": {
         "en": {
           "statement": "The coefficients of the ordinary zero-forcing polynomial, in descending order of degree, count successful sets of initially white vertices by size. For the graph, write these counts as follows.\n\n$$\nc_0,c_1,\\ldots,c_n,\\qquad n=|V(G)|.\n$$\n\nLog-concavity fails if an interior index satisfies the strict inequality below.\n\n$$\n1\\le j<n,\\qquad c_j^2<c_{j-1}c_{j+1}.\n$$\n\nProve that some graph in this class on 35 vertices has such a failure and that every graph in the class on fewer than 35 vertices satisfies all the log-concavity inequalities.",
@@ -35,7 +23,43 @@
           "title": "补图最大度至多为三的图中零迫多项式失去对数凹性的最小阶",
           "value": "求出精确的最小阶，可以确定补图最大度至多为三时，零迫多项式最早在多大的图上失去对数凹性。形式化命题同时要求给出达到该阶数的反例，并排除这类图中所有更小阶的反例。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Empty and singleton graphs are admitted and have no interior index. The rank range covers the first and last interior ranks when they exist. Empty white sets succeed and all-white sets on nonempty graphs fail. Out-of-range white ranks have zero cardinality. Isolated vertices and disconnected cases are allowed. Strict failure excludes equality, and the minimality claim includes every order below 35.",
+        "correspondence": {
+          "conclusion": "There is a failing graph at order 35 in the class and every graph in the class of smaller order satisfies all log-concavity inequalities.",
+          "correspondence": "The definition at Target.lean lines 5–22 binds a closed proposition. The forcing rule is represented by all closed supersets of the initial blue set, success by their containing every vertex, each count by a finite subtype, and least order by IsLeast on the orders admitting a graph and strict interior failure.",
+          "definitions": "Section 1 defines ordinary zero forcing by the unique-white-neighbor move and writes c_j for the number of successful initial white sets of size j. Section 3 tests log-concavity at each interior coefficient. Target.lean lines 8–21 encode the same rule, rank counts and inequality.",
+          "hypotheses": "Graphs are finite, simple and undirected. The complement degree bound is at most three. Both connected and disconnected cases are covered, without an extra lower order cutoff or a restriction to Kishore's example family.",
+          "reviewer": "site-review-lMmNQDCeSruo7vPBWN9EPKsr7iips58M8wcUHGO-W7c",
+          "scope": "This resolves the full minimum-order question. Proposition 5 gives a construction at orders 36 and up. The paper's separate unimodality results and union-and-join minimum are not part of the question. The saved Chinese title, source, assumptions, statement, formulas, and prior credit match the English content.",
+          "source_statement": "Anirudh Kishore, arXiv:2612.21558v1, Section 3, printed page 4, immediately after the proof of Proposition 5, asks for the first order of a log-concavity failure among all subcubic complements. The frozen README states the exact-answer formulation."
+        },
+        "dependencies": "The frozen proposition uses only its Mathlib imports. Source correspondence uses Kishore's Section 1 definitions and the Section 3 question. Prior-solution correspondence uses Trureturing revision f756fd7a6fd9869b09ad875b9114a42b6a8d663d, SubcubicMinimum.lean, and the white counts and inductive forcing definitions it uses. This is a source and statement review by inspection.",
+        "domains": "The order and coefficient ranks are natural numbers. Fin n is a labeled vertex set for all finite n-vertex graphs up to relabeling. H ranges over all SimpleGraphs on it. Initial white sets are finsets and closed blue supersets are sets of those same vertices.",
+        "evidence": {
+          "audit_sha256": "1be1dbcbdf5c9ddc57085ad07b4d16ad77088032a2642c1784a1b1329321cfee",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6e8f853b99277968305367eaa4f767ad0539846987781de69b4be5f940faa274"
+        },
+        "nonvacuity": "There are graphs in the class at every order. The pinned prior solution exhibits a qualifying graph of order 35 with counts 585, 190 and 62 at ranks two, three and four, so the neighboring product exceeds the square by 170.",
+        "preparer": "site-publication-3ae4477aea5fd685fc5e6cfa77ec24251cc60327",
+        "reviewer": "site-review-lMmNQDCeSruo7vPBWN9EPKsr7iips58M8wcUHGO-W7c",
+        "source_sha256": "4117e722dcb04007571f6864fad7f61ef26b06cdacbe376fa4c6553d7db9596d",
+        "target_digest": "33864af780ed358da382d3889bf26965c65052da82749698cf61aee5ace826a7"
+      },
+      "source": {
+        "authors": [
+          "Anirudh Kishore"
+        ],
+        "locator": "arXiv:2612.21558v1, Section 3, printed page 4, paragraph immediately after the proof of Proposition 5.",
+        "path": "README.md",
+        "prior_credit": "Anirudh Kishore posed the minimum-order question and proved that failures occur at every order from 36 onward in Proposition 5. Trureturing's theorem order35_minimum proves the exact minimum of 35.\nAnirudh Kishore 提出最小阶问题，并在命题 5 中证明从 36 阶起每一阶都有反例。Trureturing 的定理 order35_minimum 证明最小阶恰为 35。",
+        "revision": "3ae4477aea5fd685fc5e6cfa77ec24251cc60327",
+        "sha256": "4117e722dcb04007571f6864fad7f61ef26b06cdacbe376fa4c6553d7db9596d"
+      },
+      "state": "ready",
+      "target_digest": "33864af780ed358da382d3889bf26965c65052da82749698cf61aee5ace826a7"
     }
   }
 }
