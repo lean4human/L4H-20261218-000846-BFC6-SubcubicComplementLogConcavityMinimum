@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let G be a finite simple undirected graph whose complement has maximum degree at most three. The graph and its complement may be disconnected.",
+      "id": "graph-class",
+      "lean_fragment": "    {n : ℕ | ∃ H : SimpleGraph (Fin n),\n      (∀ u : Fin n, Nat.card {v : Fin n // H.Adj u v} ≤ 3) ∧\n      ∃ i : ℕ, i + 2 ≤ n ∧\n        whiteCoefficient n Hᶜ (i + 1) ^ 2 <\n          whiteCoefficient n Hᶜ i * whiteCoefficient n Hᶜ (i + 2)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Color a chosen set of vertices white and all other vertices blue. A blue vertex with exactly one white neighbor may turn that neighbor blue. The chosen white set is successful if a sequence of these moves turns every vertex blue.",
+      "id": "successful-white-sets",
+      "lean_fragment": "  let isSuccessful (n : ℕ) (G : SimpleGraph (Fin n)) (W : Finset (Fin n)) : Prop :=\n    ∀ B : Set (Fin n),\n      (∀ v : Fin n, v ∉ W → v ∈ B) →\n      (∀ u v : Fin n, u ∈ B → G.Adj u v →\n        (∀ w : Fin n, G.Adj u w → w ≠ v → w ∈ B) → v ∈ B) →\n      ∀ v : Fin n, v ∈ B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficients of the ordinary zero-forcing polynomial, in descending order of degree, count successful sets of initially white vertices by size. For the graph, write these counts as follows.\n\n$$\nc_0,c_1,\\ldots,c_n,\\qquad n=|V(G)|.\n$$",
+      "id": "ordinary-coefficients",
+      "lean_fragment": "  let whiteCoefficient (n : ℕ) (G : SimpleGraph (Fin n)) (j : ℕ) : ℕ :=\n    Nat.card {W : Finset (Fin n) // W.card = j ∧ isSuccessful n G W}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Log-concavity fails if an interior index satisfies the strict inequality below.\n\n$$\n1\\le j<n,\\qquad c_j^2<c_{j-1}c_{j+1}.\n$$",
+      "id": "strict-interior-failure",
+      "lean_fragment": "      ∃ i : ℕ, i + 2 ≤ n ∧\n        whiteCoefficient n Hᶜ (i + 1) ^ 2 <\n          whiteCoefficient n Hᶜ i * whiteCoefficient n Hᶜ (i + 2)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that some graph in this class on 35 vertices has such a failure and that every graph in the class on fewer than 35 vertices satisfies all the log-concavity inequalities.",
+      "id": "least-order",
+      "lean_fragment": "  IsLeast\n    {n : ℕ | ∃ H : SimpleGraph (Fin n),\n      (∀ u : Fin n, Nat.card {v : Fin n // H.Adj u v} ≤ 3) ∧\n      ∃ i : ℕ, i + 2 ≤ n ∧\n        whiteCoefficient n Hᶜ (i + 1) ^ 2 <\n          whiteCoefficient n Hᶜ i * whiteCoefficient n Hᶜ (i + 2)}\n    35",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3ae4477aea5fd685fc5e6cfa77ec24251cc60327",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement asks for a graph on thirty-five vertices that fails log-concavity and requires every smaller graph with subcubic complement to satisfy it.",
+      "credit": "Anirudh Kishore posed the minimum-order question and proved that a failure exists at every order from thirty-six onward. Trureturing proved that the exact minimum is thirty-five.",
+      "motivation": "A graph with subcubic complement always has a unimodal zero-forcing polynomial. Finding the first failure of log-concavity tells us how small a graph in that class can be before the stronger property breaks down.",
+      "statement": "The coefficients of the ordinary zero-forcing polynomial, in descending order of degree, count successful sets of initially white vertices by size. For the graph, write these counts as follows.\n\n$$\nc_0,c_1,\\ldots,c_n,\\qquad n=|V(G)|.\n$$\n\nLog-concavity fails if an interior index satisfies the strict inequality below.\n\n$$\n1\\le j<n,\\qquad c_j^2<c_{j-1}c_{j+1}.\n$$\n\nProve that some graph in this class on 35 vertices has such a failure and that every graph in the class on fewer than 35 vertices satisfies all the log-concavity inequalities.",
+      "title": "Least order of a zero-forcing log-concavity failure with subcubic complement"
+    },
+    "zh": {
+      "contribution": "冻结题面要求给出一个三十五阶的反例，并证明补图最大度至多为三的所有更小阶的图都满足对数凹性。",
+      "credit": "Anirudh Kishore 提出了最小阶问题，并证明从三十六阶起每一阶都有反例。Trureturing 证明了最小阶恰为三十五。",
+      "motivation": "补图最大度至多为三的图，其零迫多项式总是单峰的。求出对数凹性失效的最小阶，可以确定这类图最早在有多少个顶点时失去这一更强的性质。",
+      "statement": "普通零迫多项式的系数按次数从高到低排列，依次等于各个大小的成功白点集的个数。将这些计数记为\n\n$$\nc_0,c_1,\\ldots,c_n,\\qquad n=|V(G)|.\n$$\n\n如果某个内部下标满足下列严格不等式，那么该多项式就失去对数凹性。\n\n$$\n1\\le j<n,\\qquad c_j^2<c_{j-1}c_{j+1}.\n$$\n\n证明这类图中至少有一个 35 阶图的零迫多项式失去对数凹性，并且这类图中顶点数少于 35 的每个图都满足所有对数凹性不等式。",
+      "title": "补图最大度至多为三的图中零迫多项式失去对数凹性的最小阶"
+    }
+  },
+  "repository": "lean4human/L4H-20261218-000846-BFC6-SubcubicComplementLogConcavityMinimum",
+  "review_scope": {
+    "boundary_cases": "Empty and singleton graphs are admitted and have no interior index. The rank range covers the first and last interior ranks when they exist. Empty white sets succeed and all-white sets on nonempty graphs fail. Out-of-range white ranks have zero cardinality. Isolated vertices and disconnected cases are allowed. Strict failure excludes equality, and the minimality claim includes every order below 35.",
+    "correspondence": {
+      "conclusion": "There is a failing graph at order 35 in the class and every graph in the class of smaller order satisfies all log-concavity inequalities.",
+      "correspondence": "The definition at Target.lean lines 5–22 binds a closed proposition. The forcing rule is represented by all closed supersets of the initial blue set, success by their containing every vertex, each count by a finite subtype, and least order by IsLeast on the orders admitting a graph and strict interior failure.",
+      "definitions": "Section 1 defines ordinary zero forcing by the unique-white-neighbor move and writes c_j for the number of successful initial white sets of size j. Section 3 tests log-concavity at each interior coefficient. Target.lean lines 8–21 encode the same rule, rank counts and inequality.",
+      "hypotheses": "Graphs are finite, simple and undirected. The complement degree bound is at most three. Both connected and disconnected cases are covered, without an extra lower order cutoff or a restriction to Kishore's example family.",
+      "reviewer": "site-review-lMmNQDCeSruo7vPBWN9EPKsr7iips58M8wcUHGO-W7c",
+      "scope": "This resolves the full minimum-order question. Proposition 5 gives a construction at orders 36 and up. The paper's separate unimodality results and union-and-join minimum are not part of the question. The saved Chinese title, source, assumptions, statement, formulas, and prior credit match the English content.",
+      "source_statement": "Anirudh Kishore, arXiv:2612.21558v1, Section 3, printed page 4, immediately after the proof of Proposition 5, asks for the first order of a log-concavity failure among all subcubic complements. The frozen README states the exact-answer formulation."
+    },
+    "dependencies": "The frozen proposition uses only its Mathlib imports. Source correspondence uses Kishore's Section 1 definitions and the Section 3 question. Prior-solution correspondence uses Trureturing revision f756fd7a6fd9869b09ad875b9114a42b6a8d663d, SubcubicMinimum.lean, and the white counts and inductive forcing definitions it uses. This is a source and statement review by inspection.",
+    "domains": "The order and coefficient ranks are natural numbers. Fin n is a labeled vertex set for all finite n-vertex graphs up to relabeling. H ranges over all SimpleGraphs on it. Initial white sets are finsets and closed blue supersets are sets of those same vertices.",
+    "nonvacuity": "There are graphs in the class at every order. The pinned prior solution exhibits a qualifying graph of order 35 with counts 585, 190 and 62 at ranks two, three and four, so the neighboring product exceeds the square by 170.",
+    "preparer": "site-publication-3ae4477aea5fd685fc5e6cfa77ec24251cc60327",
+    "reviewer": "site-review-lMmNQDCeSruo7vPBWN9EPKsr7iips58M8wcUHGO-W7c",
+    "source_sha256": "4117e722dcb04007571f6864fad7f61ef26b06cdacbe376fa4c6553d7db9596d",
+    "target_digest": "33864af780ed358da382d3889bf26965c65052da82749698cf61aee5ace826a7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anirudh Kishore"
+    ],
+    "locator": "arXiv:2612.21558v1, Section 3, printed page 4, paragraph immediately after the proof of Proposition 5.",
+    "path": "README.md",
+    "prior_credit": "Anirudh Kishore posed the minimum-order question and proved that failures occur at every order from 36 onward in Proposition 5. Trureturing's theorem order35_minimum proves the exact minimum of 35.\nAnirudh Kishore 提出最小阶问题，并在命题 5 中证明从 36 阶起每一阶都有反例。Trureturing 的定理 order35_minimum 证明最小阶恰为 35。",
+    "revision": "3ae4477aea5fd685fc5e6cfa77ec24251cc60327",
+    "sha256": "4117e722dcb04007571f6864fad7f61ef26b06cdacbe376fa4c6553d7db9596d"
+  },
+  "source_digest": "4117e722dcb04007571f6864fad7f61ef26b06cdacbe376fa4c6553d7db9596d",
+  "sources": {
+    "README.md": {
+      "sha256": "4117e722dcb04007571f6864fad7f61ef26b06cdacbe376fa4c6553d7db9596d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Finite\nimport Mathlib.Order.Bounds.Defs\nimport Mathlib.SetTheory.Cardinal.Finite\n\ndef wishpool_target_prop : Prop :=\n  -- Every set of blue vertices closed under forcing and containing the initial\n  -- blue vertices must contain the whole graph.\n  let isSuccessful (n : ℕ) (G : SimpleGraph (Fin n)) (W : Finset (Fin n)) : Prop :=\n    ∀ B : Set (Fin n),\n      (∀ v : Fin n, v ∉ W → v ∈ B) →\n      (∀ u v : Fin n, u ∈ B → G.Adj u v →\n        (∀ w : Fin n, G.Adj u w → w ≠ v → w ∈ B) → v ∈ B) →\n      ∀ v : Fin n, v ∈ B\n  let whiteCoefficient (n : ℕ) (G : SimpleGraph (Fin n)) (j : ℕ) : ℕ :=\n    Nat.card {W : Finset (Fin n) // W.card = j ∧ isSuccessful n G W}\n  IsLeast\n    {n : ℕ | ∃ H : SimpleGraph (Fin n),\n      (∀ u : Fin n, Nat.card {v : Fin n // H.Adj u v} ≤ 3) ∧\n      ∃ i : ℕ, i + 2 ≤ n ∧\n        whiteCoefficient n Hᶜ (i + 1) ^ 2 <\n          whiteCoefficient n Hᶜ i * whiteCoefficient n Hᶜ (i + 2)}\n    35\n",
+    "state": "preparing",
+    "target_digest": "33864af780ed358da382d3889bf26965c65052da82749698cf61aee5ace826a7"
+  },
+  "target_id": "proposition"
+}
